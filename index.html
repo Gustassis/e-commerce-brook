@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Books | Dr. Brook Niemiec</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+a{text-decoration:none;}
+body{background:#F9F4F0;font-family:'just-sans-regular',sans-serif;color:#272C4A;overflow-x:hidden;}
+
+/* HERO */
+.bk-hero{background:#272C4A;padding:100px 80px 80px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+.bk-hero__eyebrow{font-family:'just-sans-bold',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#C0CFEC;margin-bottom:20px;display:flex;align-items:center;gap:10px;}
+.bk-hero__eyebrow::before{content:'';width:32px;height:1px;background:#CCA268;display:block;}
+.bk-hero__title{font-family:'just-sans-bold',sans-serif;font-size:clamp(28px,3.5vw,48px);color:#F9F4F0;line-height:1.12;letter-spacing:-.02em;margin-bottom:16px;}
+.bk-hero__title span{color:#CCA268;}
+.bk-hero__desc{font-family:'just-sans-light',sans-serif;font-size:16px;color:rgba(249,244,240,.65);line-height:1.8;margin-bottom:36px;max-width:440px;}
+.bk-hero__stats{display:flex;gap:32px;padding:28px 0 0;border-top:1px solid rgba(249,244,240,.1);}
+.bk-hero__stat-num{font-family:'just-sans-exbold',sans-serif;font-size:32px;color:#CCA268;line-height:1;margin-bottom:4px;}
+.bk-hero__stat-label{font-family:'just-sans-regular',sans-serif;font-size:12px;color:rgba(249,244,240,.4);}
+.bk-hero__books-preview{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.bk-hero__book-thumb{border-radius:10px;overflow:hidden;aspect-ratio:3/4;background:#C0CFEC;}
+.bk-hero__book-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;}
+.bk-hero__book-thumb:hover img{transform:scale(1.04);}
+
+/* GRID DE LIVROS */
+.bk-section{padding:80px 80px;}
+.bk-section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:48px;gap:16px;}
+.bk-section-label{font-family:'just-sans-bold',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#CCA268;margin-bottom:10px;}
+.bk-section-title{font-family:'just-sans-bold',sans-serif;font-size:clamp(24px,2.8vw,36px);color:#272C4A;line-height:1.2;}
+
+.bk-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+
+.bk-card{background:#fff;border-radius:16px;overflow:hidden;display:flex;gap:0;border:1px solid rgba(39,44,74,.07);transition:transform .2s,box-shadow .2s;cursor:pointer;}
+.bk-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(39,44,74,.1);}
+
+.bk-card__cover{flex-shrink:0;width:180px;position:relative;overflow:hidden;}
+.bk-card__cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;}
+.bk-card:hover .bk-card__cover img{transform:scale(1.05);}
+
+.bk-card__badge{position:absolute;top:12px;left:12px;background:#272C4A;color:#CCA268;font-family:'just-sans-bold',sans-serif;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;}
+
+.bk-card__body{flex:1;padding:24px 28px;display:flex;flex-direction:column;gap:10px;}
+.bk-card__title{font-family:'just-sans-bold',sans-serif;font-size:17px;color:#272C4A;line-height:1.35;}
+.bk-card__authors{display:flex;flex-wrap:wrap;gap:6px;}
+.bk-card__author{font-family:'just-sans-regular',sans-serif;font-size:12px;color:rgba(39,44,74,.55);display:flex;align-items:center;gap:4px;}
+.bk-card__author::before{content:'';width:11px;height:11px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23272C4A' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E");background-size:contain;background-repeat:no-repeat;flex-shrink:0;}
+.bk-card__desc{font-family:'just-sans-regular',sans-serif;font-size:13px;color:rgba(39,44,74,.6);line-height:1.7;flex:1;}
+.bk-card__footer{display:flex;align-items:center;justify-content:space-between;margin-top:6px;padding-top:14px;border-top:1px solid rgba(39,44,74,.07);}
+.bk-card__price{font-family:'just-sans-exbold',sans-serif;font-size:22px;color:#272C4A;line-height:1;}
+.bk-card__price span{font-family:'just-sans-regular',sans-serif;font-size:12px;color:rgba(39,44,74,.4);font-size:11px;display:block;margin-top:2px;}
+.bk-card__buy{display:inline-flex;align-items:center;gap:12px;background:#CCA268;border-radius:999px;height:38px;padding:0 5px 0 16px;text-decoration:none;border:none;cursor:pointer;font-family:'just-sans-regular',sans-serif;transition:background .2s,transform .2s;}
+.bk-card__buy:hover{background:#b88a52;transform:scale(1.03);}
+.bk-card__buy-label{font-family:'just-sans-semibold',sans-serif;font-size:12px;color:#fff;white-space:nowrap;}
+.bk-card__buy-icon{width:28px;height:28px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,transform .3s;}
+.bk-card__buy:hover .bk-card__buy-icon{background:#CCA268;transform:rotate(45deg);}
+
+/* CHECKOUT BAND */
+.bk-checkout{background:#443635;padding:80px;}
+.bk-checkout__inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.bk-checkout__label{font-family:'just-sans-bold',sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(217,198,172,.5);margin-bottom:16px;}
+.bk-checkout__title{font-family:'just-sans-bold',sans-serif;font-size:clamp(22px,2.5vw,32px);color:#D9C6AC;line-height:1.25;margin-bottom:12px;}
+.bk-checkout__desc{font-family:'just-sans-light',sans-serif;font-size:14px;color:rgba(217,198,172,.6);line-height:1.8;margin-bottom:28px;}
+.bk-checkout__features{display:flex;flex-direction:column;gap:12px;}
+.bk-checkout__feature{display:flex;align-items:center;gap:10px;font-family:'just-sans-regular',sans-serif;font-size:14px;color:#D9C6AC;}
+.bk-checkout__feature-icon{width:18px;height:18px;border-radius:50%;background:#CCA268;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* CART */
+.bk-cart{background:rgba(249,244,240,.06);border:1px solid rgba(217,198,172,.15);border-radius:16px;padding:28px;}
+.bk-cart__title{font-family:'just-sans-bold',sans-serif;font-size:15px;color:#D9C6AC;margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+.bk-cart__badge{background:#CCA268;color:#fff;font-family:'just-sans-bold',sans-serif;font-size:11px;padding:2px 8px;border-radius:999px;}
+.bk-cart__items{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;}
+.bk-cart__item{display:flex;align-items:center;gap:12px;padding:12px;background:rgba(249,244,240,.05);border-radius:10px;border:1px solid rgba(217,198,172,.1);}
+.bk-cart__item-thumb{width:40px;height:52px;border-radius:6px;overflow:hidden;flex-shrink:0;}
+.bk-cart__item-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.bk-cart__item-info{flex:1;}
+.bk-cart__item-name{font-family:'just-sans-semibold',sans-serif;font-size:12px;color:#D9C6AC;line-height:1.35;margin-bottom:3px;}
+.bk-cart__item-price{font-family:'just-sans-regular',sans-serif;font-size:11px;color:rgba(217,198,172,.5);}
+.bk-cart__item-remove{font-family:'just-sans-regular',sans-serif;background:none;border:none;cursor:pointer;color:rgba(217,198,172,.35);font-size:16px;padding:4px;line-height:1;transition:color .2s;}
+.bk-cart__item-remove:hover{color:#CCA268;}
+.bk-cart__divider{height:1px;background:rgba(217,198,172,.1);margin:16px 0;}
+.bk-cart__total{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;}
+.bk-cart__total-label{font-family:'just-sans-regular',sans-serif;font-size:13px;color:rgba(217,198,172,.6);}
+.bk-cart__total-value{font-family:'just-sans-exbold',sans-serif;font-size:22px;color:#D9C6AC;}
+.bk-cart__empty{text-align:center;padding:24px 0;font-family:'just-sans-regular',sans-serif;font-size:13px;color:rgba(217,198,172,.35);}
+.bk-checkout-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:14px;background:#CCA268;border-radius:999px;height:48px;padding:0 6px 0 20px;border:none;cursor:pointer;font-family:'just-sans-regular',sans-serif;transition:background .2s,transform .2s;}
+.bk-checkout-btn:hover{background:#b88a52;transform:scale(1.01);}
+.bk-checkout-btn__label{font-family:'just-sans-semibold',sans-serif;font-size:14px;color:#fff;}
+.bk-checkout-btn__icon{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,transform .3s;}
+.bk-checkout-btn:hover .bk-checkout-btn__icon{background:#CCA268;transform:rotate(45deg);}
+.bk-amazon-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:transparent;border:1px solid rgba(217,198,172,.2);border-radius:999px;height:40px;margin-top:10px;cursor:pointer;font-family:'just-sans-semibold',sans-serif;font-size:13px;color:rgba(217,198,172,.6);transition:border-color .2s,color .2s;}
+.bk-amazon-btn:hover{border-color:rgba(217,198,172,.5);color:#D9C6AC;}
+
+/* MODAL */
+.bk-modal-overlay{position:fixed;inset:0;background:rgba(39,44,74,.7);z-index:9000;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s;}
+.bk-modal-overlay.active{opacity:1;pointer-events:all;}
+.bk-modal{background:#F9F4F0;border-radius:20px;width:100%;max-width:560px;padding:36px;position:relative;transform:translateY(16px);transition:transform .25s;}
+.bk-modal-overlay.active .bk-modal{transform:translateY(0);}
+.bk-modal__close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:rgba(39,44,74,.08);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.bk-modal__close:hover{background:rgba(39,44,74,.16);}
+.bk-modal__cover{width:100%;height:240px;border-radius:12px;overflow:hidden;margin-bottom:24px;}
+.bk-modal__cover img{width:100%;height:100%;object-fit:cover;display:block;}
+.bk-modal__title{font-family:'just-sans-bold',sans-serif;font-size:20px;color:#272C4A;margin-bottom:8px;line-height:1.3;}
+.bk-modal__authors{font-family:'just-sans-regular',sans-serif;font-size:13px;color:rgba(39,44,74,.5);margin-bottom:14px;}
+.bk-modal__desc{font-family:'just-sans-regular',sans-serif;font-size:14px;color:rgba(39,44,74,.7);line-height:1.75;margin-bottom:24px;}
+.bk-modal__footer{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid rgba(39,44,74,.1);}
+.bk-modal__price{font-family:'just-sans-exbold',sans-serif;font-size:26px;color:#272C4A;}
+.bk-modal__actions{display:flex;gap:10px;}
+.bk-modal__add-btn{display:inline-flex;align-items:center;gap:12px;background:#CCA268;border-radius:999px;height:42px;padding:0 5px 0 18px;border:none;cursor:pointer;font-family:'just-sans-regular',sans-serif;transition:background .2s;}
+.bk-modal__add-btn:hover{background:#b88a52;}
+.bk-modal__add-label{font-family:'just-sans-semibold',sans-serif;font-size:13px;color:#fff;white-space:nowrap;}
+.bk-modal__add-icon{width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;}
+.bk-modal__amazon-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border:1.5px solid #272C4A;border-radius:999px;background:transparent;cursor:pointer;font-family:'just-sans-semibold',sans-serif;font-size:13px;color:#272C4A;transition:background .2s,color .2s;}
+.bk-modal__amazon-btn:hover{background:#272C4A;color:#F9F4F0;}
+
+/* TOAST */
+.bk-toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%) translateY(20px);background:#272C4A;color:#F9F4F0;font-family:'just-sans-semibold',sans-serif;font-size:13px;padding:12px 20px;border-radius:999px;z-index:9999;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;display:flex;align-items:center;gap:8px;white-space:nowrap;}
+.bk-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+.bk-toast__dot{width:8px;height:8px;border-radius:50%;background:#CCA268;flex-shrink:0;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .bk-hero{grid-template-columns:1fr;padding:80px 48px 64px;}
+  .bk-hero__books-preview{max-width:400px;}
+  .bk-grid{grid-template-columns:1fr;}
+  .bk-section{padding:64px 48px;}
+  .bk-checkout{padding:64px 48px;}
+  .bk-checkout__inner{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .bk-hero{padding:60px 24px 48px;}
+  .bk-section{padding:48px 24px;}
+  .bk-checkout{padding:48px 24px;}
+  .bk-card__cover{width:120px;}
+  .bk-card__desc{display:none;}
+  .bk-card__body{padding:16px 18px;}
+  .bk-hero__books-preview{grid-template-columns:1fr 1fr;max-width:100%;}
+  .bk-modal{padding:24px;}
+  .bk-modal__actions{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="bk-toast" id="bk-toast">
+  <span class="bk-toast__dot"></span>
+  <span id="bk-toast-msg">Added to cart</span>
+</div>
+
+<!-- MODAL -->
+<div class="bk-modal-overlay" id="bk-modal-overlay">
+  <div class="bk-modal">
+    <button class="bk-modal__close" onclick="closeModal()">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 1L11 11M11 1L1 11" stroke="#272C4A" stroke-width="1.5" stroke-linecap="round"/></svg>
+    </button>
+    <div class="bk-modal__cover"><img id="modal-img" src="" alt=""></div>
+    <h2 class="bk-modal__title" id="modal-title"></h2>
+    <p class="bk-modal__authors" id="modal-authors"></p>
+    <p class="bk-modal__desc" id="modal-desc"></p>
+    <div class="bk-modal__footer">
+      <div class="bk-modal__price" id="modal-price"></div>
+      <div class="bk-modal__actions">
+        <button class="bk-modal__add-btn" onclick="addFromModal()">
+          <span class="bk-modal__add-label">Add to cart</span>
+          <span class="bk-modal__add-icon">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#272C4A" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+        <a class="bk-modal__amazon-btn" id="modal-amazon-link" href="#" target="_blank" rel="noopener">Buy on Amazon</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bk-wrap">
+
+  <!-- HERO -->
+  <section class="bk-hero">
+    <div>
+      <p class="bk-hero__eyebrow">Books by Dr. Brook</p>
+      <h1 class="bk-hero__title">The books veterinary professionals<br><span>keep on their desk.</span></h1>
+      <p class="bk-hero__desc">Cutting edge information presented in everyday language. Used in veterinary schools, specialty dental clinics, and general practices worldwide.</p>
+      <div class="bk-hero__stats">
+        <div>
+          <div class="bk-hero__stat-num">4</div>
+          <div class="bk-hero__stat-label">Books published</div>
+        </div>
+        <div>
+          <div class="bk-hero__stat-num">15+</div>
+          <div class="bk-hero__stat-label">Educational products</div>
+        </div>
+        <div>
+          <div class="bk-hero__stat-num">40+</div>
+          <div class="bk-hero__stat-label">Peer-reviewed publications</div>
+        </div>
+      </div>
+    </div>
+    <div class="bk-hero__books-preview">
+      <div class="bk-hero__book-thumb"><img src="https://drbrookniemiec.user.dev.br/wp-content/uploads/2026/04/01-1.png" alt="Book 1"></div>
+      <div class="bk-hero__book-thumb"><img src="https://drbrookniemiec.user.dev.br/wp-content/uploads/2026/04/02-1.png" alt="Book 2"></div>
+      <div class="bk-hero__book-thumb"><img src="https://drbrookniemiec.user.dev.br/wp-content/uploads/2026/04/03-1.png" alt="Book 3"></div>
+      <div class="bk-hero__book-thumb"><img src="https://drbrookniemiec.user.dev.br/wp-content/uploads/2026/04/04-1.png" alt="Book 4"></div>
+    </div>
+  </section>
+
+  <!-- BOOKS GRID -->
+  <section class="bk-section" style="background:#F9F4F0;">
+    <div class="bk-section-header">
+      <div>
+        <p class="bk-section-label">Catalog</p>
+        <h2 class="bk-section-title">All publications</h2>
+      </div>
+    </div>
+    <div class="bk-grid" id="bk-grid"></div>
+  </section>
+
+  <!-- CHECKOUT -->
+  <section class="bk-checkout" id="checkout">
+    <div class="bk-checkout__inner">
+      <div>
+        <p class="bk-checkout__label">Order Summary</p>
+        <h2 class="bk-checkout__title">Ready to take your dental practice to the next level?</h2>
+        <p class="bk-checkout__desc">All books ship worldwide. Institutional and bulk orders available. Contact us for pricing on orders of 5 or more copies.</p>
+        <div class="bk-checkout__features">
+          <div class="bk-checkout__feature">
+            <span class="bk-checkout__feature-icon">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><polyline points="1.5 5 4 7.5 8.5 2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Worldwide shipping available
+          </div>
+          <div class="bk-checkout__feature">
+            <span class="bk-checkout__feature-icon">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><polyline points="1.5 5 4 7.5 8.5 2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Also available on Amazon
+          </div>
+          <div class="bk-checkout__feature">
+            <span class="bk-checkout__feature-icon">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><polyline points="1.5 5 4 7.5 8.5 2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Bulk pricing for institutions
+          </div>
+          <div class="bk-checkout__feature">
+            <span class="bk-checkout__feature-icon">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><polyline points="1.5 5 4 7.5 8.5 2.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            Signed copies on request
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="bk-cart" id="bk-cart">
+          <div class="bk-cart__title">
+            Your cart
+            <span class="bk-cart__badge" id="bk-cart-count">0</span>
+          </div>
+          <div class="bk-cart__items" id="bk-cart-items">
+            <div class="bk-cart__empty" id="bk-cart-empty">No books added yet.</div>
+          </div>
+          <div class="bk-cart__divider"></div>
+          <div class="bk-cart__total">
+            <span class="bk-cart__total-label">Total</span>
+            <span class="bk-cart__total-value" id="bk-cart-total">$0.00</span>
+          </div>
+          <button class="bk-checkout-btn" onclick="handleCheckout()">
+            <span class="bk-checkout-btn__label">Proceed to Checkout</span>
+            <span class="bk-checkout-btn__icon">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 11.5L11.5 2.5M11.5 2.5H5.5M11.5 2.5V8.5" stroke="#272C4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+          <button class="bk-amazon-btn" onclick="openAmazonAll()">
+            Browse all on Amazon
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+var BOOKS = [
+  {
+    id: 1,
+    title: 'Practical Veterinary Dental Radiography',
+    authors: ['Brook A. Niemiec', 'Jerzy Gawor', 'Vladimír Jekl'],
+    desc: 'Complete guide to veterinary dental radiography: techniques, equipment, common errors, pathology and interpretation. Includes exotics. Essential for veterinarians and vet students worldwide.',
+    price: 89.95,
+    badge: 'Bestseller',
+    img: 'https://drbrookniemiec.user.dev.br/wp-content/uploads/2026/04/01-1.png',
+    amazon: 'https://www.amazon.com/Practical-Veterinary-Dental-Radiography-Niemiec/dp/1482225433'
+  },
+  {
+    id: 2,
+    title: 'The Veterinary Dental Patient',
+    authors: ['Brook A. Niemiec', 'Jerzy Gawor'],
+    desc: 'Multidisciplinary approach to veterinary dentistry: anesthesia, diagnosis, surgery, pain management and integration into general practice. For the entire veterinary team.',
+    price: 94.95,
+    badge: 'Essential',
+    img: 'https://drbrookniemiec.user.dev.br/wp-content/uploads/2026/04/02-1.png',
+    amazon: 'https://www.amazon.com.br/Veterinary-Dental-Patient-Multidisciplinary-Approach/dp/1118974735'
+  },
+  {
+    id: 3,
+    title: 'Breed Predispositions To Dental And Oral Disease In Dogs',
+    authors: ['Brook A. Niemiec'],
+    desc: 'Practical guide to hereditary oral disease in dogs by breed: treatments, predispositions, brachycephalics and anesthesia myths. For clinicians and students.',
+    price: 79.95,
+    badge: 'New Edition',
+    img: 'https://drbrookniemiec.user.dev.br/wp-content/uploads/2026/04/03-1.png',
+    amazon: 'https://www.amazon.com/Hereditary-Dental-Oral-Disease-Dogs/dp/1119552117'
+  },
+  {
+    id: 4,
+    title: 'Small Animal Dental, Oral & Maxillofacial Disease',
+    authors: ['Brook A. Niemiec'],
+    desc: 'Quick reference for small animal dentistry: differential diagnoses, tests and management, with 400 color illustrations. Useful for clinicians and students.',
+    price: 74.95,
+    badge: 'Clinical Ref.',
+    img: 'https://drbrookniemiec.user.dev.br/wp-content/uploads/2026/04/04-1.png',
+    amazon: 'https://www.amazon.com/Small-Animal-Dental-Maxillofacial-Disease-ebook/dp/B00SC8W1FY'
+  }
+];
+
+var cart = [];
+var modalBook = null;
+
+function formatPrice(p) {
+  return '$' + p.toFixed(2);
+}
+
+function renderGrid() {
+  var grid = document.getElementById('bk-grid');
+  grid.innerHTML = BOOKS.map(function(b) {
+    return '<div class="bk-card" onclick="openModal(' + b.id + ')">' +
+      '<div class="bk-card__cover">' +
+        '<img src="' + b.img + '" alt="' + b.title + '">' +
+        '<span class="bk-card__badge">' + b.badge + '</span>' +
+      '</div>' +
+      '<div class="bk-card__body">' +
+        '<h3 class="bk-card__title">' + b.title + '</h3>' +
+        '<div class="bk-card__authors">' +
+          b.authors.map(function(a){ return '<span class="bk-card__author">' + a + '</span>'; }).join('') +
+        '</div>' +
+        '<p class="bk-card__desc">' + b.desc + '</p>' +
+        '<div class="bk-card__footer">' +
+          '<div class="bk-card__price">' + formatPrice(b.price) + '<span>Print edition</span></div>' +
+          '<button class="bk-card__buy" onclick="event.stopPropagation(); addToCart(' + b.id + ')">' +
+            '<span class="bk-card__buy-label">Add to cart</span>' +
+            '<span class="bk-card__buy-icon">' +
+              '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="#272C4A" stroke-width="1.5" stroke-linecap="round"/></svg>' +
+            '</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function addToCart(id) {
+  var book = BOOKS.find(function(b){ return b.id === id; });
+  var existing = cart.find(function(c){ return c.id === id; });
+  if (existing) {
+    existing.qty++;
+  } else {
+    cart.push({ id: book.id, qty: 1, book: book });
+  }
+  renderCart();
+  showToast('"' + book.title.substring(0, 28) + '..." added to cart');
+  document.getElementById('checkout').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(function(c){ return c.id !== id; });
+  renderCart();
+}
+
+function renderCart() {
+  var count = cart.reduce(function(s, c){ return s + c.qty; }, 0);
+  var total = cart.reduce(function(s, c){ return s + c.qty * c.book.price; }, 0);
+  document.getElementById('bk-cart-count').textContent = count;
+  document.getElementById('bk-cart-total').textContent = formatPrice(total);
+  var itemsEl = document.getElementById('bk-cart-items');
+  var emptyEl = document.getElementById('bk-cart-empty');
+  if (cart.length === 0) {
+    itemsEl.innerHTML = '<div class="bk-cart__empty">No books added yet.</div>';
+    return;
+  }
+  itemsEl.innerHTML = cart.map(function(c) {
+    return '<div class="bk-cart__item">' +
+      '<div class="bk-cart__item-thumb"><img src="' + c.book.img + '" alt="' + c.book.title + '"></div>' +
+      '<div class="bk-cart__item-info">' +
+        '<div class="bk-cart__item-name">' + c.book.title.substring(0, 38) + (c.book.title.length > 38 ? '...' : '') + '</div>' +
+        '<div class="bk-cart__item-price">x' + c.qty + ' &nbsp;' + formatPrice(c.qty * c.book.price) + '</div>' +
+      '</div>' +
+      '<button class="bk-cart__item-remove" onclick="removeFromCart(' + c.id + ')">×</button>' +
+    '</div>';
+  }).join('');
+}
+
+function openModal(id) {
+  var book = BOOKS.find(function(b){ return b.id === id; });
+  modalBook = book;
+  document.getElementById('modal-img').src = book.img;
+  document.getElementById('modal-img').alt = book.title;
+  document.getElementById('modal-title').textContent = book.title;
+  document.getElementById('modal-authors').textContent = book.authors.join(' · ');
+  document.getElementById('modal-desc').textContent = book.desc;
+  document.getElementById('modal-price').textContent = formatPrice(book.price);
+  document.getElementById('modal-amazon-link').href = book.amazon;
+  document.getElementById('bk-modal-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('bk-modal-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function addFromModal() {
+  if (modalBook) {
+    addToCart(modalBook.id);
+    closeModal();
+  }
+}
+
+function showToast(msg) {
+  var toast = document.getElementById('bk-toast');
+  document.getElementById('bk-toast-msg').textContent = msg;
+  toast.classList.add('show');
+  setTimeout(function(){ toast.classList.remove('show'); }, 2800);
+}
+
+function handleCheckout() {
+  if (cart.length === 0) {
+    showToast('Add books to your cart first');
+    return;
+  }
+  var msg = 'Order enquiry:\n\n' +
+    cart.map(function(c){ return '- ' + c.book.title + ' (x' + c.qty + ') — ' + formatPrice(c.qty * c.book.price); }).join('\n') +
+    '\n\nTotal: ' + formatPrice(cart.reduce(function(s,c){ return s + c.qty * c.book.price; }, 0));
+  var email = 'BNiemiec@SCVDS.com';
+  var subject = encodeURIComponent('Book Order Enquiry');
+  var body = encodeURIComponent(msg);
+  window.location.href = 'mailto:' + email + '?subject=' + subject + '&body=' + body;
+}
+
+function openAmazonAll() {
+  window.open('https://www.amazon.com/s?k=Brook+Niemiec+veterinary+dental', '_blank');
+}
+
+document.getElementById('bk-modal-overlay').addEventListener('click', function(e){
+  if (e.target === this) closeModal();
+});
+
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') closeModal();
+});
+
+renderGrid();
+renderCart();
+</script>
+</body>
+</html>
